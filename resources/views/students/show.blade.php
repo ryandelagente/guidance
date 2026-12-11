@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
@@ -92,6 +105,91 @@
                         <div class="flex justify-between"><dt class="text-gray-500">Monthly Income</dt><dd class="text-gray-900">{{ $student->monthly_family_income ?? '—' }}</dd></div>
                     </dl>
                 </div>
+            </div>
+
+            {{-- Individual Inventory (F.11) --}}
+            <div class="bg-white shadow-sm rounded-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-semibold text-gray-700 text-sm uppercase tracking-wide">Individual Inventory (F.11)</h4>
+                    <div class="flex items-center gap-3">
+                        @if($student->inventory_submitted_at)
+                            <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Submitted {{ $student->inventory_submitted_at->format('M j, Y') }}</span>
+                        @else
+                            <span class="text-xs bg-gray-100 text-gray-500 px-3 py-1 rounded-full font-semibold">Not yet submitted</span>
+                        @endif
+                        <a href="{{ route('students.individual-inventory', $student) }}" class="text-xs bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-indigo-700">🖨 Print F.11</a>
+                    </div>
+                </div>
+
+                @php
+                    $yn = fn($v) => is_null($v) ? '—' : ($v ? 'Yes' : 'No');
+                    $equity = array_filter([
+                        'PWD' => $student->is_pwd, 'IP' => $student->is_ip, '4Ps' => $student->is_4ps,
+                        'Solo Parent' => $student->is_solo_parent, 'Child of Solo Parent' => $student->is_child_of_solo_parent,
+                        'Orphan' => $student->is_orphan, 'First Gen' => $student->is_first_generation,
+                        'Child of Rebel Returnee' => $student->is_child_of_rebel_returnee,
+                        'Farmer/Fisherfolk' => $student->is_child_of_farmer_fisherfolk,
+                        'GIDA' => $student->is_gida, 'Income < 10k' => $student->income_below_10k,
+                    ]);
+                @endphp
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <dl class="space-y-2">
+                        <div class="flex justify-between"><dt class="text-gray-500">Place of Birth</dt><dd class="text-gray-900">{{ $student->place_of_birth ?? '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Sexual Orientation</dt><dd class="text-gray-900">{{ $student->sexual_orientation ? \Illuminate\Support\Str::of($student->sexual_orientation)->replace('_',' ')->title() : '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Height / Weight</dt><dd class="text-gray-900">{{ $student->height_cm ? $student->height_cm.' cm' : '—' }} / {{ $student->weight_kg ? $student->weight_kg.' kg' : '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Email</dt><dd class="text-gray-900">{{ $student->email_address ?? '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Current Address</dt><dd class="text-gray-900 text-right">{{ $student->current_address ?? '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Type of Student</dt><dd class="text-gray-900">{{ $student->enrollment_type ? ucfirst($student->enrollment_type) : '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Last School / Gen. Ave.</dt><dd class="text-gray-900 text-right">{{ $student->last_school_attended ?? '—' }}{{ $student->general_average ? ' ('.$student->general_average.')' : '' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Residence</dt><dd class="text-gray-900">{{ $student->residence_type ? \Illuminate\Support\Str::of($student->residence_type)->replace('_',' ')->title() : '—' }}</dd></div>
+                    </dl>
+                    <dl class="space-y-2">
+                        <div class="flex justify-between"><dt class="text-gray-500">Birth Order</dt><dd class="text-gray-900">{{ $student->birth_order ?? '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Who Finances Schooling</dt><dd class="text-gray-900">{{ $student->who_finances_schooling ? ucfirst($student->who_finances_schooling) : '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Weekly Allowance</dt><dd class="text-gray-900">{{ $student->weekly_allowance ?? '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Willing to discuss concerns</dt><dd class="text-gray-900">{{ $yn($student->willing_to_discuss_concerns) }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Has current concern</dt><dd class="text-gray-900">{{ $yn($student->has_current_concern) }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Consulted professional</dt><dd class="text-gray-900">{{ $yn($student->consulted_professional) }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Data Privacy Consent</dt><dd class="text-gray-900">{{ $student->data_privacy_consent ? '✓ Agreed' : '—' }}</dd></div>
+                        <div class="flex justify-between"><dt class="text-gray-500">Siblings</dt><dd class="text-gray-900">{{ $student->siblings->count() ?: '—' }}</dd></div>
+                    </dl>
+                </div>
+
+                @if($equity)
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <p class="text-xs text-gray-500 uppercase tracking-wide mb-2">Equity Target Group</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach($equity as $label => $v)
+                                <span class="text-xs bg-amber-50 text-amber-700 ring-1 ring-amber-200 px-2.5 py-1 rounded-full">{{ $label }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                @if($student->educationalBackgrounds->count())
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <p class="text-xs text-gray-500 uppercase tracking-wide mb-2">Educational Background</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead><tr class="text-left text-xs text-gray-400 border-b">
+                                    <th class="py-1 pr-3">Level</th><th class="py-1 px-2">School</th><th class="py-1 px-2">Year</th><th class="py-1 px-2">Type</th><th class="py-1 pl-2">Honor</th>
+                                </tr></thead>
+                                <tbody>
+                                @foreach($student->educationalBackgrounds as $e)
+                                    <tr class="border-b last:border-0">
+                                        <td class="py-1 pr-3 font-medium text-gray-600">{{ \Illuminate\Support\Str::of($e->level)->replace('_',' ')->title() }}</td>
+                                        <td class="py-1 px-2 text-gray-800">{{ $e->school ?? '—' }}</td>
+                                        <td class="py-1 px-2 text-gray-800">{{ $e->year_covered ?? '—' }}</td>
+                                        <td class="py-1 px-2 text-gray-800">{{ $e->school_ownership ?? '—' }}</td>
+                                        <td class="py-1 pl-2 text-gray-800">{{ $e->honor_received ?? '—' }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endif
             </div>
 
             {{-- Emergency Contacts --}}

@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">👤 My Profile</h2>
@@ -14,6 +27,23 @@
                 You can update your contact info, address, family background, and emergency contacts here.
                 Changes you make are visible to your assigned counselor.
                 If you need to update your name, program, or year level, please <a href="{{ route('appointments.create') }}" class="font-semibold underline">visit the Guidance Office</a> or message your counselor.
+            </div>
+
+            {{-- Individual Inventory (F.11) call-to-action --}}
+            <div class="bg-white border border-indigo-200 rounded-lg p-4 flex items-center justify-between gap-4">
+                <div class="text-sm">
+                    <p class="font-semibold text-gray-800">📋 Student's Individual Inventory</p>
+                    <p class="text-gray-500 mt-0.5">
+                        @if($profile->inventory_submitted_at)
+                            Submitted on {{ $profile->inventory_submitted_at->format('F j, Y') }}. You may review or update it.
+                        @else
+                            Please complete your cumulative guidance record (Form F.11).
+                        @endif
+                    </p>
+                </div>
+                <a href="{{ route('my-profile.inventory') }}" class="shrink-0 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+                    {{ $profile->inventory_submitted_at ? 'Review / Update' : 'Fill out now' }}
+                </a>
             </div>
 
             {{-- Read-only summary --}}

@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between flex-wrap gap-3">
@@ -174,10 +187,6 @@
                        class="bg-orange-500 hover:bg-orange-600 text-white text-sm px-4 py-2 rounded-md">
                         ⬇ Referrals {{ $year }}
                     </a>
-                    <a href="{{ route('analytics.export.disciplinary', ['year' => $year]) }}"
-                       class="bg-red-600 hover:bg-red-700 text-white text-sm px-4 py-2 rounded-md">
-                        ⬇ Disciplinary {{ $year }}
-                    </a>
                     <a href="{{ route('analytics.report', ['year' => $year]) }}" target="_blank"
                        class="bg-gray-800 hover:bg-gray-900 text-white text-sm px-4 py-2 rounded-md">
                         🖨 Print Report
@@ -223,72 +232,72 @@ function makeChart(id, type, labels, data, opts = {}) {
 
 // Students by College
 makeChart('chartCollege', 'bar',
-    {!! $byCollege->pluck('college')->map(fn($c) => '"' . addslashes($c) . '"')->implode(',') !!},
-    [{{ $byCollege->pluck('total')->implode(',') }}]
+    @json($byCollege->pluck('college')->map(fn($c) => (string) $c)->all()),
+    @json($byCollege->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // By Sex
 makeChart('chartSex', 'doughnut',
-    {!! $bySex->pluck('sex')->map(fn($s) => '"' . ucfirst($s ?? 'Unknown') . '"')->implode(',') !!},
-    [{{ $bySex->pluck('total')->implode(',') }}]
+    @json($bySex->pluck('sex')->map(fn($s) => ucfirst($s ?? 'Unknown'))->all()),
+    @json($bySex->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // By Year Level
 makeChart('chartYear', 'bar',
-    {!! $byYearLevel->pluck('year_level')->map(fn($y) => '"' . ($y ?? 'Unknown') . '"')->implode(',') !!},
-    [{{ $byYearLevel->pluck('total')->implode(',') }}]
+    @json($byYearLevel->pluck('year_level')->map(fn($y) => (string) ($y ?? 'Unknown'))->all()),
+    @json($byYearLevel->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Academic Status
 makeChart('chartAcademic', 'doughnut',
-    {!! $byAcademicStatus->pluck('academic_status')->map(fn($s) => '"' . ucwords(str_replace('_',' ',$s ?? 'unknown')) . '"')->implode(',') !!},
-    [{{ $byAcademicStatus->pluck('total')->implode(',') }}]
+    @json($byAcademicStatus->pluck('academic_status')->map(fn($s) => ucwords(str_replace('_',' ',$s ?? 'unknown')))->all()),
+    @json($byAcademicStatus->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Appointments by Month
 @php
 $months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-$monthData = array_map(fn($m) => $apptByMonth->get($m, 0), range(1, 12));
+$monthData = array_map(fn($m) => (int) $apptByMonth->get($m, 0), range(1, 12));
 @endphp
 makeChart('chartApptMonth', 'bar',
-    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-    [{{ implode(',', $monthData) }}]
+    @json($months),
+    @json($monthData)
 );
 
 // Appointment Type
 makeChart('chartApptType', 'doughnut',
-    {!! $apptByType->pluck('appointment_type')->map(fn($t) => '"' . ucwords(str_replace('_',' ',$t)) . '"')->implode(',') !!},
-    [{{ $apptByType->pluck('total')->implode(',') }}]
+    @json($apptByType->pluck('appointment_type')->map(fn($t) => ucwords(str_replace('_',' ',(string) $t)))->all()),
+    @json($apptByType->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Presenting Concerns
 makeChart('chartConcern', 'bar',
-    {!! $sessionsByConcern->pluck('presenting_concern')->map(fn($c) => '"' . ucwords(str_replace('_',' ',$c ?? 'Unknown')) . '"')->implode(',') !!},
-    [{{ $sessionsByConcern->pluck('total')->implode(',') }}]
+    @json($sessionsByConcern->pluck('presenting_concern')->map(fn($c) => ucwords(str_replace('_',' ',$c ?? 'Unknown')))->all()),
+    @json($sessionsByConcern->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Referral Categories
 makeChart('chartRefCat', 'bar',
-    {!! $refByCategory->pluck('reason_category')->map(fn($c) => '"' . ucwords(str_replace('_',' ',$c)) . '"')->implode(',') !!},
-    [{{ $refByCategory->pluck('total')->implode(',') }}]
+    @json($refByCategory->pluck('reason_category')->map(fn($c) => ucwords(str_replace('_',' ',(string) $c)))->all()),
+    @json($refByCategory->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Referral Urgency
 makeChart('chartRefUrgency', 'doughnut',
-    {!! $refByUrgency->pluck('urgency')->map(fn($u) => '"' . ucfirst($u) . '"')->implode(',') !!},
-    [{{ $refByUrgency->pluck('total')->implode(',') }}]
+    @json($refByUrgency->pluck('urgency')->map(fn($u) => ucfirst((string) $u))->all()),
+    @json($refByUrgency->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Disciplinary by Type
 makeChart('chartDiscType', 'doughnut',
-    {!! $discByType->pluck('offense_type')->map(fn($t) => '"' . ucfirst($t) . '"')->implode(',') !!},
-    [{{ $discByType->pluck('total')->implode(',') }}]
+    @json($discByType->pluck('offense_type')->map(fn($t) => ucfirst((string) $t))->all()),
+    @json($discByType->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 
 // Test Levels
 makeChart('chartTestLevel', 'doughnut',
-    {!! $resultsByLevel->pluck('interpretation_level')->map(fn($l) => '"' . ucwords(str_replace('_',' ',$l ?? 'Unknown')) . '"')->implode(',') !!},
-    [{{ $resultsByLevel->pluck('total')->implode(',') }}]
+    @json($resultsByLevel->pluck('interpretation_level')->map(fn($l) => ucwords(str_replace('_',' ',$l ?? 'Unknown')))->all()),
+    @json($resultsByLevel->pluck('total')->map(fn($n) => (int) $n)->all())
 );
 </script>
 </x-app-layout>

@@ -1,4 +1,17 @@
 <?php
+/**
+ * =====================================================================
+ *  Guidance Management System (GMS) for CHMSU
+ *  ---------------------------------------------------------------------
+ *  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+ *  Developed by Ryan Jison de la Gente.
+ *
+ *  This source code is the intellectual property of Ryan Jison de la
+ *  Gente and is registered with the Intellectual Property Office of the
+ *  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+ *  modification is strictly prohibited.
+ * =====================================================================
+ */
 
 use App\Http\Controllers\ActionPlanController;
 use App\Http\Controllers\AnalyticsController;
@@ -115,6 +128,9 @@ Route::middleware(['auth', 'verified', 'role:student'])->prefix('student')->name
 Route::middleware(['auth', 'verified', 'role:student'])->group(function () {
     Route::get('/my-profile',                       [\App\Http\Controllers\StudentSelfServiceController::class, 'edit'])->name('my-profile.edit');
     Route::put('/my-profile',                       [\App\Http\Controllers\StudentSelfServiceController::class, 'update'])->name('my-profile.update');
+    // Student's Individual Inventory (F.11-OGS-CHMSU)
+    Route::get('/my-profile/inventory',             [\App\Http\Controllers\StudentSelfServiceController::class, 'inventory'])->name('my-profile.inventory');
+    Route::put('/my-profile/inventory',             [\App\Http\Controllers\StudentSelfServiceController::class, 'updateInventory'])->name('my-profile.inventory.update');
     Route::post('/my-profile/contacts',             [\App\Http\Controllers\StudentSelfServiceController::class, 'storeContact'])->name('my-profile.contacts.store');
     Route::delete('/my-profile/contacts/{contact}', [\App\Http\Controllers\StudentSelfServiceController::class, 'deleteContact'])->name('my-profile.contacts.delete');
 
@@ -141,6 +157,7 @@ Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_directo
         Route::resource('students', StudentProfileController::class);
         Route::get('students/{student}/timeline', [StudentProfileController::class, 'timeline'])->name('students.timeline');
         Route::get('students/{student}/cumulative-record', [StudentProfileController::class, 'cumulativeRecord'])->name('students.cumulative-record');
+        Route::get('students/{student}/individual-inventory', [StudentProfileController::class, 'individualInventory'])->name('students.individual-inventory');
         // Documents
         Route::post('students/{student}/documents', [StudentProfileController::class, 'uploadDocument'])->name('students.documents.upload');
         Route::get('students/{student}/documents/{document}/download', [StudentProfileController::class, 'downloadDocument'])->name('students.documents.download');
@@ -168,6 +185,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('screening/start/{instrument}',[\App\Http\Controllers\ScreeningController::class, 'store'])->name('screening.store');
     Route::get('screening/{screening}',      [\App\Http\Controllers\ScreeningController::class, 'show'])->name('screening.show');
     Route::patch('screening/{screening}/review',[\App\Http\Controllers\ScreeningController::class, 'review'])->name('screening.review');
+});
+
+// Counseling Log (F.05) — staff only
+Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_director,super_admin'])->group(function () {
+    Route::get('counseling-log',       [\App\Http\Controllers\CounselingLogController::class, 'index'])->name('counseling-log.index');
+    Route::get('counseling-log/print', [\App\Http\Controllers\CounselingLogController::class, 'print'])->name('counseling-log.print');
 });
 
 // Group Counseling Sessions — staff only
@@ -295,8 +318,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
          ->name('referrals.interventions.store');
 });
 
-// Disciplinary Records — counselors and above
-Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_director,super_admin'])
+// Disciplinary Records — RETIRED (hidden from UI; endpoints return 404,
+// route names kept registered so links elsewhere don't error).
+Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_director,super_admin', \App\Http\Middleware\FeatureDisabled::class])
     ->group(function () {
         Route::resource('disciplinary', DisciplinaryRecordController::class);
     });
@@ -334,7 +358,7 @@ Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_directo
         Route::get('/export/students', [AnalyticsController::class, 'exportStudents'])->name('export.students');
         Route::get('/export/appointments', [AnalyticsController::class, 'exportAppointments'])->name('export.appointments');
         Route::get('/export/referrals', [AnalyticsController::class, 'exportReferrals'])->name('export.referrals');
-        Route::get('/export/disciplinary', [AnalyticsController::class, 'exportDisciplinary'])->name('export.disciplinary');
+        Route::get('/export/disciplinary', [AnalyticsController::class, 'exportDisciplinary'])->name('export.disciplinary')->middleware(\App\Http\Middleware\FeatureDisabled::class);
     });
 
 // Clearance Requests — students submit; staff process
@@ -344,8 +368,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('exit-survey/{clearance}', [ExitSurveyController::class, 'store'])->name('exit-survey.store');
 });
 
-// Good Moral Certificates — counselors and above
-Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_director,super_admin'])
+// Good Moral Certificates — RETIRED (hidden from UI; endpoints return 404,
+// route names kept registered so links elsewhere don't error).
+Route::middleware(['auth', 'verified', 'role:guidance_counselor,guidance_director,super_admin', \App\Http\Middleware\FeatureDisabled::class])
     ->group(function () {
         Route::resource('certificates', GoodMoralCertificateController::class)->except(['edit','update']);
         Route::get('certificates/{certificate}/print', [GoodMoralCertificateController::class, 'print'])->name('certificates.print');

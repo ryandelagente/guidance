@@ -1,4 +1,17 @@
 <?php
+/**
+ * =====================================================================
+ *  Guidance Management System (GMS) for CHMSU
+ *  ---------------------------------------------------------------------
+ *  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+ *  Developed by Ryan Jison de la Gente.
+ *
+ *  This source code is the intellectual property of Ryan Jison de la
+ *  Gente and is registered with the Intellectual Property Office of the
+ *  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+ *  modification is strictly prohibited.
+ * =====================================================================
+ */
 
 namespace App\Http\Controllers;
 
@@ -159,18 +172,22 @@ class AppointmentController extends Controller
 
     public function show(Appointment $appointment)
     {
+        $this->authorize('view', $appointment);
         $appointment->load(['studentProfile', 'counselor', 'session', 'cancelledBy']);
         return view('appointments.show', compact('appointment'));
     }
 
     public function edit(Appointment $appointment)
     {
+        $this->authorize('update', $appointment);
         return view('appointments.edit', compact('appointment'));
     }
 
     // Counselor/admin status update
     public function update(Request $request, Appointment $appointment)
     {
+        $this->authorize('update', $appointment);
+
         $data = $request->validate([
             'status'             => 'required|in:pending,confirmed,in_progress,completed,cancelled,no_show',
             'notes_for_student'  => 'nullable|string|max:2000',
@@ -200,6 +217,7 @@ class AppointmentController extends Controller
 
     public function destroy(Appointment $appointment)
     {
+        $this->authorize('delete', $appointment);
         $appointment->update(['status' => 'cancelled', 'cancelled_by' => request()->user()->id]);
         return redirect()->route('appointments.index')->with('success', 'Appointment cancelled.');
     }

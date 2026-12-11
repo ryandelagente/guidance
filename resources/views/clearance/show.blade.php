@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
@@ -58,21 +71,7 @@
                     </a>
                     @endif
 
-                    {{-- Counselor: issue certificate when approved --}}
-                    @if(auth()->user()->isStaff() && $clearance->status === 'approved' && !$clearance->certificate)
-                    <a href="{{ route('certificates.create', ['clearance_id' => $clearance->id]) }}"
-                       class="bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-md">
-                        Issue Certificate
-                    </a>
-                    @endif
-
-                    {{-- Already issued --}}
-                    @if($clearance->certificate)
-                    <a href="{{ route('certificates.show', $clearance->certificate) }}"
-                       class="bg-gray-800 hover:bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-md">
-                        View Certificate
-                    </a>
-                    @endif
+                    {{-- Good Moral Certificate issuance retired (module hidden from UI) --}}
                 </div>
             </div>
 

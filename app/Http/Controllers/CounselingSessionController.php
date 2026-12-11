@@ -1,4 +1,17 @@
 <?php
+/**
+ * =====================================================================
+ *  Guidance Management System (GMS) for CHMSU
+ *  ---------------------------------------------------------------------
+ *  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+ *  Developed by Ryan Jison de la Gente.
+ *
+ *  This source code is the intellectual property of Ryan Jison de la
+ *  Gente and is registered with the Intellectual Property Office of the
+ *  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+ *  modification is strictly prohibited.
+ * =====================================================================
+ */
 
 namespace App\Http\Controllers;
 
@@ -42,6 +55,8 @@ class CounselingSessionController extends Controller
             'follow_up_date'    => 'nullable|date|after:today',
             'session_status'    => 'required|in:initial,ongoing,terminated,referred',
             'presenting_concern'=> 'nullable|in:academic,personal_social,career,financial,family,mental_health,behavioral,other',
+            'counselee_type'    => 'nullable|in:walk_in,routine,referred',
+            'referred_by'       => 'nullable|string|max:200',
         ]);
 
         $appointment = Appointment::findOrFail($data['appointment_id']);
@@ -89,6 +104,8 @@ class CounselingSessionController extends Controller
             'follow_up_date'     => 'nullable|date',
             'session_status'     => 'required|in:initial,ongoing,terminated,referred',
             'presenting_concern' => 'nullable|in:academic,personal_social,career,financial,family,mental_health,behavioral,other',
+            'counselee_type'     => 'nullable|in:walk_in,routine,referred',
+            'referred_by'        => 'nullable|string|max:200',
         ]);
 
         $session->update($data);

@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-guest-layout>
     <div class="mb-6 text-center">
         <div class="inline-block w-16 h-16 bg-red-50 border-2 border-red-100 rounded-full flex items-center justify-center text-3xl mb-3">

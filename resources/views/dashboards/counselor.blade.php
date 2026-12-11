@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">Guidance Counselor Dashboard</h2>
@@ -36,18 +49,12 @@
             </div>
 
             {{-- Alerts --}}
-            @if($unassignedReferrals || $openDisciplinary || $pendingClearance)
+            @if($unassignedReferrals || $pendingClearance)
             <div class="flex flex-wrap gap-3">
                 @if($unassignedReferrals)
                 <a href="{{ route('referrals.index', ['status' => 'pending']) }}"
                    class="flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-700 px-4 py-2 rounded-lg text-sm hover:bg-orange-100 font-medium">
                     {{ $unassignedReferrals }} unassigned referral{{ $unassignedReferrals > 1 ? 's' : '' }} need attention
-                </a>
-                @endif
-                @if($openDisciplinary)
-                <a href="{{ route('disciplinary.index') }}"
-                   class="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm hover:bg-red-100">
-                    {{ $openDisciplinary }} open disciplinary record{{ $openDisciplinary > 1 ? 's' : '' }}
                 </a>
                 @endif
                 @if($pendingClearance)
@@ -68,13 +75,11 @@
                     ['title' => 'Appointments',         'desc' => 'Your counseling schedule and bookings',        'href' => route('appointments.index'),      'border' => 'border-indigo-500', 'icon' => '📅'],
                     ['title' => 'Case Notes',           'desc' => 'Encrypted counseling session notes',           'href' => route('sessions.index'),          'border' => 'border-violet-500', 'icon' => '📝'],
                     ['title' => 'Referrals',            'desc' => 'Faculty referrals assigned to you',           'href' => route('referrals.index'),         'border' => 'border-orange-500', 'icon' => '🔔'],
-                    ['title' => 'Disciplinary Records', 'desc' => 'Offense records you handle',                  'href' => route('disciplinary.index'),      'border' => 'border-red-500',    'icon' => '⚠️'],
                     ['title' => 'Counselor Schedule',   'desc' => 'Set your availability for student booking',   'href' => route('schedules.index'),         'border' => 'border-sky-500',    'icon' => '🗓'],
                     ['title' => 'Test Inventory',       'desc' => 'Manage psychological test catalog',           'href' => route('psych-tests.index'),       'border' => 'border-cyan-500',   'icon' => '🧪'],
                     ['title' => 'Testing Sessions',     'desc' => 'Scheduled batch testing rosters',             'href' => route('test-schedules.index'),    'border' => 'border-blue-400',   'icon' => '📋'],
                     ['title' => 'Test Results',         'desc' => 'Record and release assessment results',       'href' => route('test-results.index'),      'border' => 'border-blue-500',   'icon' => '📊'],
                     ['title' => 'Clearance Requests',   'desc' => 'Process graduation clearances',               'href' => route('clearance.index'),         'border' => 'border-green-500',  'icon' => '✅'],
-                    ['title' => 'Certificates',         'desc' => 'Issue Good Moral Character certificates',     'href' => route('certificates.index'),      'border' => 'border-emerald-500','icon' => '📜'],
                     ['title' => 'Analytics & Reports',  'desc' => 'Charts, exports, and accomplishment reports', 'href' => route('analytics.index'),         'border' => 'border-purple-500', 'icon' => '📈'],
                 ];
                 @endphp

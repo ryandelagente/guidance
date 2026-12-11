@@ -1,4 +1,17 @@
 <?php
+/**
+ * =====================================================================
+ *  Guidance Management System (GMS) for CHMSU
+ *  ---------------------------------------------------------------------
+ *  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+ *  Developed by Ryan Jison de la Gente.
+ *
+ *  This source code is the intellectual property of Ryan Jison de la
+ *  Gente and is registered with the Intellectual Property Office of the
+ *  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+ *  modification is strictly prohibited.
+ * =====================================================================
+ */
 
 namespace App\Http\Controllers;
 
@@ -123,8 +136,29 @@ class StudentProfileController extends Controller
 
     public function show(StudentProfile $student)
     {
-        $student->load(['user', 'assignedCounselor', 'documents', 'emergencyContacts']);
+        $student->load(['user', 'assignedCounselor', 'documents', 'emergencyContacts', 'siblings', 'educationalBackgrounds']);
         return view('students.show', compact('student'));
+    }
+
+    /**
+     * Printable Student's Individual Inventory (F.11-OGS-CHMSU).
+     */
+    public function individualInventory(StudentProfile $student)
+    {
+        $student->load(['user', 'siblings', 'educationalBackgrounds', 'emergencyContacts']);
+
+        \App\Models\AuditLog::record(
+            action: 'export',
+            subject: $student,
+            description: "Generated Individual Inventory (F.11) PDF for {$student->full_name}",
+        );
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('students.individual-inventory-pdf', compact('student'))
+            ->setPaper('a4', 'portrait')
+            ->setOption('defaultFont', 'DejaVu Sans');
+
+        $filename = 'F11-Individual-Inventory-' . preg_replace('/[^A-Za-z0-9]+/', '-', $student->full_name) . '-' . now()->format('Ymd') . '.pdf';
+        return $pdf->download($filename);
     }
 
     public function cumulativeRecord(StudentProfile $student)

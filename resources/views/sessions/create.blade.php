@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center gap-3">
@@ -52,6 +65,21 @@
                                     </option>
                                 @endforeach
                             </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Type of Counselee</label>
+                            <select name="counselee_type" class="w-full border-gray-300 rounded-md text-sm">
+                                @foreach(['routine'=>'Routine','walk_in'=>'Walk-in','referred'=>'Referred'] as $val => $label)
+                                    <option value="{{ $val }}" @selected(old('counselee_type', $session?->counselee_type ?? 'routine') === $val)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Referred By <span class="text-gray-400 text-xs">(for referral cases)</span></label>
+                            <input name="referred_by" value="{{ old('referred_by', $session?->referred_by) }}" class="w-full border-gray-300 rounded-md text-sm" placeholder="Name of faculty/staff who referred">
                         </div>
                     </div>
 

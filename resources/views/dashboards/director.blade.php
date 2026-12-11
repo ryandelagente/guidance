@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">Guidance Director Dashboard</h2>
@@ -23,7 +36,6 @@
                     ['label' => 'Total Students',    'value' => $totalStudents,      'color' => 'bg-blue-600',   'href' => route('students.index')],
                     ['label' => 'Appts This Year',   'value' => $totalAppointments,  'color' => 'bg-indigo-600', 'href' => route('appointments.index')],
                     ['label' => 'Sessions Done',     'value' => $completedSessions,  'color' => 'bg-green-600',  'href' => route('sessions.index')],
-                    ['label' => 'Certs This Year',   'value' => $certThisYear,       'color' => 'bg-emerald-600','href' => route('certificates.index')],
                 ];
                 @endphp
                 @foreach($kpis as $k)
@@ -67,9 +79,7 @@
                     ['title' => 'Appointments',         'desc' => 'All counseling appointments',            'href' => route('appointments.index'),   'border' => 'border-indigo-500', 'icon' => '📅'],
                     ['title' => 'Case Notes',           'desc' => 'Counselor session notes',               'href' => route('sessions.index'),       'border' => 'border-violet-500', 'icon' => '📝'],
                     ['title' => 'Referrals',            'desc' => 'Track faculty referrals',               'href' => route('referrals.index'),      'border' => 'border-orange-500', 'icon' => '🔔'],
-                    ['title' => 'Disciplinary Records', 'desc' => 'Offense records and sanctions',         'href' => route('disciplinary.index'),   'border' => 'border-red-500',    'icon' => '⚠️'],
                     ['title' => 'Clearance Requests',   'desc' => 'Process graduation clearances',        'href' => route('clearance.index'),      'border' => 'border-green-500',  'icon' => '✅'],
-                    ['title' => 'Certificates',         'desc' => 'Issued Good Moral certificates',        'href' => route('certificates.index'),   'border' => 'border-emerald-500','icon' => '📜'],
                     ['title' => 'Test Results',         'desc' => 'Psychological assessment results',      'href' => route('test-results.index'),   'border' => 'border-cyan-500',   'icon' => '🧪'],
                     ['title' => 'Analytics & Reports',  'desc' => 'Charts, exports, and CHED reports',     'href' => route('analytics.index'),      'border' => 'border-purple-500', 'icon' => '📈'],
                 ];

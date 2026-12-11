@@ -1,3 +1,16 @@
+{{--
+ =====================================================================
+  Guidance Management System (GMS) for CHMSU
+  ---------------------------------------------------------------------
+  Copyright (c) 2026 Ryan Jison de la Gente. All Rights Reserved.
+  Developed by Ryan Jison de la Gente.
+
+  This source code is the intellectual property of Ryan Jison de la
+  Gente and is registered with the Intellectual Property Office of the
+  Philippines (IPOPHL). Unauthorized reproduction, distribution, or
+  modification is strictly prohibited.
+ =====================================================================
+--}}
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">Super Administrator Dashboard</h2>
@@ -37,7 +50,7 @@
             </div>
 
             {{-- Alert badges --}}
-            @if($pendingReferrals || $pendingClearance || $openDisciplinary)
+            @if($pendingReferrals || $pendingClearance)
             <div class="flex flex-wrap gap-3">
                 @if($pendingReferrals)
                 <a href="{{ route('referrals.index', ['status' => 'pending']) }}"
@@ -49,12 +62,6 @@
                 <a href="{{ route('clearance.index', ['status' => 'pending']) }}"
                    class="flex items-center gap-2 bg-yellow-50 border border-yellow-200 text-yellow-700 px-4 py-2 rounded-lg text-sm hover:bg-yellow-100">
                     <span class="font-bold">{{ $pendingClearance }}</span> clearance awaiting approval
-                </a>
-                @endif
-                @if($openDisciplinary)
-                <a href="{{ route('disciplinary.index', ['status' => 'pending']) }}"
-                   class="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm hover:bg-red-100">
-                    <span class="font-bold">{{ $openDisciplinary }}</span> open disciplinary record{{ $openDisciplinary > 1 ? 's' : '' }}
                 </a>
                 @endif
             </div>
@@ -69,13 +76,11 @@
                     ['title' => 'Appointments',           'desc' => 'All scheduled counseling sessions',          'href' => route('appointments.index'),      'border' => 'border-indigo-500', 'icon' => '📅'],
                     ['title' => 'Case Notes / Sessions',  'desc' => 'Encrypted counseling session notes',         'href' => route('sessions.index'),          'border' => 'border-violet-500', 'icon' => '📝'],
                     ['title' => 'Referrals',              'desc' => 'Faculty-submitted student referrals',        'href' => route('referrals.index'),         'border' => 'border-orange-500', 'icon' => '🔔'],
-                    ['title' => 'Disciplinary Records',   'desc' => 'Track minor and major offenses',             'href' => route('disciplinary.index'),      'border' => 'border-red-500',    'icon' => '⚠️'],
                     ['title' => 'Counselor Schedules',    'desc' => 'Manage counselor availability',              'href' => route('schedules.index'),         'border' => 'border-teal-500',   'icon' => '🗓'],
                     ['title' => 'Test Inventory',         'desc' => 'Psychological test catalog',                 'href' => route('psych-tests.index'),       'border' => 'border-cyan-500',   'icon' => '🧪'],
                     ['title' => 'Testing Sessions',       'desc' => 'Scheduled batch testing',                    'href' => route('test-schedules.index'),    'border' => 'border-sky-500',    'icon' => '📋'],
                     ['title' => 'Test Results',           'desc' => 'Record and release test results',            'href' => route('test-results.index'),      'border' => 'border-blue-400',   'icon' => '📊'],
                     ['title' => 'Clearance Requests',     'desc' => 'Process graduation and other clearances',    'href' => route('clearance.index'),         'border' => 'border-green-500',  'icon' => '✅'],
-                    ['title' => 'Certificates',           'desc' => 'Issue Good Moral Character certificates',    'href' => route('certificates.index'),      'border' => 'border-emerald-500','icon' => '📜'],
                     ['title' => 'Analytics & Reports',    'desc' => 'Charts, exports, and accomplishment reports','href' => route('analytics.index'),         'border' => 'border-purple-500', 'icon' => '📈'],
                 ];
                 @endphp
